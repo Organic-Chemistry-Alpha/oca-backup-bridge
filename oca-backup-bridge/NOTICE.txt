@@ -1,0 +1,5 @@
+OCA Backup Bridge & Store Tools 1.0.0
+Organic Chemistry Alpha. Baseline design: OCA Backup Bridge 0.1.0, OCA Custom Tools.
+Plugin source code: GPL-2.0-or-later. See LICENSE.
+https://github.com/Organic-Chemistry-Alpha/oca-backup-bridge
+Offline helper for legacy archives: https://github.com/Organic-Chemistry-Alpha/oca-backup-bridge/blob/main/recover-legacy.py
