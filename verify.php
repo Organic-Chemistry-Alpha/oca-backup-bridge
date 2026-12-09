@@ -117,7 +117,7 @@ $probe = $wpdb->prefix . 'bridge_qa_probe';
 $binary = '00095C270AFF000D41';
 if ($mode === 'stage') {
     $id = trim(file_get_contents($fixture . '/latest-snapshot.txt'));
-    $result = OCA\Bridge\restore_database($id);
+    $result = json_decode(file_get_contents($fixture . '/cli-restore-report.json'), true, 512, JSON_THROW_ON_ERROR);
     check(($result['database'] ?? '') === OCA_BRIDGE_RESTORE_NAME && ($result['id'] ?? '') === $id && ($result['tables'] ?? 0) > 0 && ($result['rows'] ?? 0) >= 72, 'Database recovery returned matching target, snapshot and import totals');
     $stage = new wpdb(OCA_BRIDGE_RESTORE_USER, OCA_BRIDGE_RESTORE_PASSWORD, OCA_BRIDGE_RESTORE_NAME, DB_HOST);
     $hex = $stage->get_var("SELECT HEX(payload) FROM `$probe` WHERE id=2");

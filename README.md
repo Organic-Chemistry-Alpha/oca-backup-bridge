@@ -32,6 +32,10 @@ W panelu polecenie **Odtwórz prywatnie** buduje nowy katalog z odzyskanymi plik
 
 [Instrukcja odtworzenia](INSTALL.md) · [Automatyczny import SQL do pustej bazy stagingowej](RESTORE.md) · [Obsługa wcześniejszych archiwów 0.1.0](LEGACY.md) · [Integracje z narzędziami sklepu](INTEGRATIONS.md) · [Sumy kontrolne plików do pobrania](SHA256SUMS.txt)
 
+### Jak sprawdzono instalator
+
+Ten sam ZIP dostępny do pobrania został zainstalowany przez natywny instalator WordPressa 7.2. Test na WooCommerce 11.3.1, OCA Engine 1.1.1, PHP 8.4.27 i MariaDB 11.8.9 objął wszystkie 18 profili i 72 różne produkty. Odtworzono pełną kopię z przyrostem do nowego katalogu i bazy. Potwierdzono poprawność zmienionych oraz usuniętych plików, danych binarnych, wartości dziesiętnych i SQL NULL. Program odrzucił celowo uszkodzony plik i ponowny import do zajętej bazy. Ten sam instalator przeszedł także [test odtwarzania na MySQL 8.0](https://github.com/Organic-Chemistry-Alpha/oca-backup-bridge/actions/runs/48344130020). Sprawdzono harmonogram, próbę tygodniową i przesyłanie do odrębnego magazynu HTTPS. Testy transferu FTPS przeprowadzono na prywatnym serwerze testowym w trybie jawnym i niejawnym. [Kod źródłowy wtyczki](oca-backup-bridge/) · [Scenariusz integracyjny](verify.php) · [Przebiegi MySQL 8 w GitHub Actions](https://github.com/Organic-Chemistry-Alpha/oca-backup-bridge/actions/workflows/test.yml)
+
 ### Wycena wykonania przez firmę
 
 **32 000–66 000 zł netto** to szacowany koszt odtworzenia rozwiązania przez polską firmę. Model przyjmuje 160–264 godziny przy stawce 200–250 zł netto za godzinę. Instalator jest bezpłatny. [Zakres prac, stawki i wyłączenia PL/EN](VALUATION.md)
@@ -45,5 +49,7 @@ Open **Tools → OCA Backup Bridge** to choose an hourly, twice-daily, daily, we
 Store tools check visible products in the active catalogue in small batches, identify missing product data and help shoppers reach the store's native cart, checkout and account pages. Optional structure automation prepares missing store pages and draft help content. Customers complete payment through WooCommerce. Configure outside integrations and payment services using the merchant’s own accounts.
 
 **Estimated Polish agency rebuild cost: PLN 32,000–66,000 excluding VAT.** [Detailed estimate](VALUATION.md) · [Installation and recovery](INSTALL.md#english) · [External storage](TRANSPORT.md) · [Legacy recovery](LEGACY.md) · [Optional integrations](INTEGRATIONS.md)
+
+The downloadable ZIP passed a fresh WordPress install, 18 profile checks and a restore into a second MariaDB database. The suite also checked inherited, changed and deleted files, shopping links, weekly schedules, HTTPS mirroring, corruption detection and rejection of an occupied staging target. [Browse the source](oca-backup-bridge/) · [See the MySQL 8 integration runs](https://github.com/Organic-Chemistry-Alpha/oca-backup-bridge/actions/workflows/test.yml).
 
 The plugin source is included in the installer and licensed under GPL-2.0-or-later. Brand artwork belongs to the Organic Chemistry Alpha project. Standard WordPress, WooCommerce and third-party plugins keep their own licenses. [License](LICENSE)
