@@ -1,0 +1,42 @@
+name: WordPress backup and restore
+on:
+  push:
+    paths:
+      - "oca-backup-bridge-1.0.0.zip"
+      - "test.sh"
+      - "verify.php"
+      - "test-transport.py"
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: disposable
+          MYSQL_DATABASE: oca_bridge_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost -pdisposable"
+          --health-interval=5s --health-timeout=3s --health-retries=15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify published download hashes
+        run: sha256sum -c SHA256SUMS.txt
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mysqli, zip, curl, mbstring, gd, intl
+          tools: wp-cli
+          coverage: none
+      - name: Install release ZIP, test 18 profiles and restore to a fresh database
+        env:
+          OCA_BRIDGE_TEST: '1'
+          MYSQL_PWD: disposable
+        run: bash test.sh
